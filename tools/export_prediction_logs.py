@@ -144,7 +144,7 @@ def main():
                 'created_at': datetime.now(timezone(timedelta(hours=8))).isoformat(timespec='seconds'),
                 'run_count': len(runs), 'test_prediction_count': len(images),
                 'incorrect_prediction_count': sum(not row['is_correct'] for row in images),
-                'input_manifest_rows': len(inputs), 'path_base': str(PROJECT),
+                'input_manifest_rows': len(inputs), 'path_base': 'project root',
                 'path_format': 'project-relative POSIX paths', 'csv_encoding': 'utf-8-sig',
                 'file_checksums': {name: hashlib.sha256((results / name).read_bytes()).hexdigest()
                     for name in ['predictions_all.csv', 'errors_only.csv', 'runs.csv', 'input_images.csv']},

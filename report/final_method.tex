@@ -1,0 +1,22 @@
+\subsection{Part 3 final: multi-scale retrieval and guided upsampling}
+\label{sec:method_final}
+At four shots, concatenating intermediate and final blocks (A) raises image AUROC by only 0.30~points and pixel AUROC by 0.03~points, while doubling descriptor dimensionality from 384 to 768 slows isolated CPU FAISS retrieval from 86.2 to 160.6~ms. These modest gains motivated us to retain compact 384-dimensional final-layer descriptors and instead investigate denser spatial sampling for image scoring and guided upsampling for pixel localization.
+
+\paragraph{Global and local retrieval.}
+Let $s_{448}$, $s_{672}$, and $s_\ell$ denote the top-1\% anomaly scores from the 448-pixel global branch, the 672-pixel global branch, and the local-tile branch, respectively, and let $\tau_i$ be each branch's 95th-percentile normal calibration cutoff. We normalize each branch by its cutoff and fuse global and local evidence as
+\begin{align}
+  z_i &= s_i / \tau_i \qquad (i \in \{448, 672, \ell\}), \nonumber\\
+  g   &= (z_{448} + z_{672}) / 2, \qquad z_g = g / \tau_g, \nonumber\\
+  s   &= (z_g + z_\ell) / 2,
+  \label{eq:context}
+\end{align}
+where $\tau_g$ and $\tau_s$ are estimated on the same 20 normal calibration images per class. Because $s$ is a cutoff-normalized ratio rather than a bounded probability, $\tau_s$ is observed near~1 (0.9465--1.0241 across all 90 calibrated settings). To construct the local branch, each query is split at its horizontal and vertical midpoints into four non-overlapping quadrants, resized to a 448-pixel short edge, and encoded independently by frozen DINOv2. Each quadrant's patch grid is aligned to the global 448 grid size and stitched into a $2H \times 2W$ feature map. At every dense coordinate, we average the unit-normalized tile descriptor with the unit-normalized, bilinearly interpolated global descriptor and re-normalize to unit length. The local branch queries a dedicated rotated-reference bank built identically and repeats the global PCA foreground mask across the denser grid.
+
+\paragraph{Zero-shot score-map upsampling.}
+AnyUp uses the input RGB image and DINOv2 features to compute pretrained cross-attention queries and keys~\cite{wimmer2026anyup}. We adapt it without training to scalar anomaly localization by replacing only its value tensor with the single-channel patch-distance map $D_i$ ($i \in \{448, 672\}$), yielding a $2\times$-denser grid with responses $\sum_p a_i(q,p)\,D_i(p)$, where $a_i(q,p)$ are the pretrained decoder attention weights. Because the attention weights form a convex combination, upsampled scores remain bounded within the range of the coarse patch distances without out-of-range extrapolation, while RGB and DINOv2 query--key guidance is designed to follow image structure. Bilinear resizing to original image dimensions and Gaussian smoothing ($\sigma = 4$~pixels) produce $U_i$, and the final pixel localization map is the threshold-normalized average
+\begin{equation}
+  M = \frac{1}{2}\left(\frac{U_{448}}{\tau_{448}} + \frac{U_{672}}{\tau_{672}}\right).
+  \label{eq:anyup_map}
+\end{equation}
+The local-tile branch refines the image score $s$ and binary decision $\mathbf{1}[s>\tau_s]$, whereas $M$ governs pixel localization. To eliminate redundant computation without altering outputs, our final implementation shares frozen DINOv2 weights across resolutions, reuses 448-pixel query features for local context, and stores only the transposed local index on GPU.
+

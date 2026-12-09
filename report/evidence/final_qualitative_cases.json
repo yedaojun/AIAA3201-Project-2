@@ -1,0 +1,139 @@
+{
+  "cases": [
+    {
+      "case": "a",
+      "description": "Recovered defect",
+      "category": "candle",
+      "file": "test/bad/002.JPG",
+      "ground_truth": 1,
+      "official": {
+        "score": 0.17633266340602527,
+        "threshold": 0.1765601322054863,
+        "decision": "OK",
+        "outcome": "FN"
+      },
+      "final": {
+        "score": 1.0999380528735472,
+        "threshold": 1.0208213786708618,
+        "decision": "NG",
+        "outcome": "TP"
+      },
+      "roi_xywh": [
+        129,
+        765,
+        320,
+        320
+      ],
+      "shots": 4,
+      "seed": 0
+    },
+    {
+      "case": "b",
+      "description": "Cleared false alarm",
+      "category": "capsules",
+      "file": "test/good/427.JPG",
+      "ground_truth": 0,
+      "official": {
+        "score": 0.1588746170202891,
+        "threshold": 0.15310462693373364,
+        "decision": "NG",
+        "outcome": "FP"
+      },
+      "final": {
+        "score": 0.942292593381493,
+        "threshold": 1.0,
+        "decision": "OK",
+        "outcome": "TN"
+      },
+      "roi_xywh": [
+        44,
+        10,
+        320,
+        320
+      ],
+      "shots": 4,
+      "seed": 0
+    },
+    {
+      "case": "c",
+      "description": "Small defect missed",
+      "category": "capsules",
+      "file": "test/bad/034.JPG",
+      "ground_truth": 1,
+      "official": {
+        "score": 0.14512364864349364,
+        "threshold": 0.15310462693373364,
+        "decision": "OK",
+        "outcome": "FN"
+      },
+      "final": {
+        "score": 0.9259573842747378,
+        "threshold": 1.0,
+        "decision": "OK",
+        "outcome": "FN"
+      },
+      "roi_xywh": [
+        485,
+        482,
+        320,
+        320
+      ],
+      "shots": 4,
+      "seed": 0
+    },
+    {
+      "case": "d",
+      "description": "Persistent false alarm",
+      "category": "chewinggum",
+      "file": "test/good/342.JPG",
+      "ground_truth": 0,
+      "official": {
+        "score": 0.2599380612373352,
+        "threshold": 0.16566763110458851,
+        "decision": "NG",
+        "outcome": "FP"
+      },
+      "final": {
+        "score": 1.662677783564347,
+        "threshold": 0.9794293840757567,
+        "decision": "NG",
+        "outcome": "FP"
+      },
+      "roi_xywh": [
+        704,
+        523,
+        320,
+        320
+      ],
+      "shots": 4,
+      "seed": 0
+    },
+    {
+      "case": "e",
+      "description": "New miss after fusion",
+      "category": "capsules",
+      "file": "test/bad/012.JPG",
+      "ground_truth": 1,
+      "official": {
+        "score": 0.1599053164323171,
+        "threshold": 0.15310462693373364,
+        "decision": "NG",
+        "outcome": "TP"
+      },
+      "final": {
+        "score": 0.991297000232461,
+        "threshold": 1.0,
+        "decision": "OK",
+        "outcome": "FN"
+      },
+      "roi_xywh": [
+        560,
+        356,
+        320,
+        320
+      ],
+      "shots": 4,
+      "seed": 0
+    }
+  ]
+}

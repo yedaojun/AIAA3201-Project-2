@@ -15,8 +15,19 @@ CHECKPOINT_URL = 'https://github.com/wimmerth/anyup/releases/download/checkpoint
 SCALE = 2
 
 
+def _read_git_head(repo):
+    try:
+        return subprocess.check_output(['git', '-C', str(repo), 'rev-parse', 'HEAD'], text=True).strip()
+    except FileNotFoundError:
+        head = (repo / '.git/HEAD').read_text(encoding='utf-8').strip()
+        if head.startswith('ref:'):
+            ref = head.split(':', 1)[1].strip()
+            return (repo / '.git' / ref).read_text(encoding='utf-8').strip()
+        return head
+
+
 def load_upsampler():
-    revision = subprocess.check_output(['git', '-C', str(REPOSITORY), 'rev-parse', 'HEAD'], text=True).strip()
+    revision = _read_git_head(REPOSITORY)
     if revision != REVISION:
         raise ValueError(f'Use the documented AnyUp revision {REVISION}')
     if not CHECKPOINT.is_file() or sha256(CHECKPOINT) != CHECKPOINT_SHA256:

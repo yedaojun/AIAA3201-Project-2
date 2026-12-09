@@ -14,10 +14,17 @@ third_party/
 /video-production/build/
 /video-production/voice-models/
 /video-production/public/user_audio/
+/video-production/
+/demo/
+/output/
 /output/video/*YourVoice*.mp4
 /output/video/*YourVoice*.wav
 /output/video/你的旁白_慢速试听.mp3
 /output/submission/
+/Final Submission/
+/local/
+/output/archive/
+/目录索引.md
 
 # Rebuilt LaTeX artifacts and local page previews
 /report/*.aux

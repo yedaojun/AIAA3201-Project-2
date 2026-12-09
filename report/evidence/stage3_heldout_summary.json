@@ -1,0 +1,53 @@
+{
+  "categories": [
+    "macaroni1",
+    "macaroni2",
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4"
+  ],
+  "settings": 18,
+  "unique_images": 1202,
+  "verified_predictions": 7212,
+  "arms": {
+    "official_448": {
+      "decisions": 3606,
+      "image_auroc": 0.881522882288229,
+      "pixel_auroc": 0.977815919870788,
+      "pixel_ap": 0.33607714629758473,
+      "aupro_at_30": 0.9087348429304526,
+      "TP": 1037,
+      "TN": 1581,
+      "FP": 225,
+      "FN": 763,
+      "errors": 988,
+      "pooled_f1": 0.6773350751143044,
+      "seed_macro_sample_sd": {
+        "image_auroc": 0.010871381976885322,
+        "pixel_auroc": 0.0006536873328423162,
+        "pixel_ap": 0.00410673515850526,
+        "aupro_at_30": 0.003963931487881547
+      }
+    },
+    "full_final": {
+      "decisions": 3606,
+      "image_auroc": 0.9059123212321233,
+      "pixel_auroc": 0.9811387369677441,
+      "pixel_ap": 0.4613743938023872,
+      "aupro_at_30": 0.9447973923520991,
+      "TP": 1190,
+      "TN": 1565,
+      "FP": 241,
+      "FN": 610,
+      "errors": 851,
+      "pooled_f1": 0.7366140513772825,
+      "seed_macro_sample_sd": {
+        "image_auroc": 0.010269680303615466,
+        "pixel_auroc": 0.0003491377904948452,
+        "pixel_ap": 0.006676990430184895,
+        "aupro_at_30": 0.0014205817818780568
+      }
+    }
+  }
+}

@@ -63,7 +63,9 @@ for metric in baseline_metrics:
     reference = roc_auc_score(np.r_[np.ones(256), np.zeros(256)], np.r_[np.arange(256), np.arange(256)],
                               sample_weight=np.r_[hist['positive'], hist['negative']])
     assert abs(reference - metric['pixel_auroc']) < 1e-12
-git = shutil.which('git') or 'C:/Users/Ziqing/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/git/cmd/git.exe'
+git = shutil.which('git')
+if git is None:
+    raise RuntimeError('Git must be on PATH to audit the pinned upstream sources.')
 for folder in ('AnomalyDINO', 'dinov2'):
     subprocess.run([git, '-C', str(ROOT / 'third_party' / folder), 'diff', '--exit-code', '--quiet'], check=True)
 report = {'passed': True, 'configurations': len(metrics), 'test_predictions': total_rows,

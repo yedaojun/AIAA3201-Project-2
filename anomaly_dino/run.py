@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import shutil
 import subprocess
 from functools import partial
 from time import perf_counter
@@ -44,8 +45,10 @@ CONFIG = {
 
 
 def git_commit(folder):
-    executable = Path('C:/Users/Ziqing/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/git/cmd/git.exe')
-    return subprocess.check_output([str(executable), '-C', str(folder), 'rev-parse', 'HEAD'], text=True).strip()
+    executable = shutil.which('git')
+    if executable is None:
+        raise RuntimeError('Git must be on PATH to record the pinned upstream versions.')
+    return subprocess.check_output([executable, '-C', str(folder), 'rev-parse', 'HEAD'], text=True).strip()
 
 
 def pixel_auc(rows, root, category, group):

@@ -1,0 +1,202 @@
+{
+  "rgb_config": {
+    "method": "RGB template difference",
+    "short_edge": 448,
+    "patch_multiple": 14,
+    "gaussian_sigma_working_pixels": 2.0,
+    "top_fraction": 0.01,
+    "map_dtype": "uint8",
+    "map_levels": 256,
+    "calibration_count": 20,
+    "threshold_percentile": 95,
+    "alignment": "none",
+    "template_choice": "minimum whole-image mean absolute RGB difference",
+    "geometry": "PIL bicubic short-edge resize; bottom/right crop to multiple of 14",
+    "template_shape_mismatch": "bilinear resize prepared reference to prepared query shape",
+    "postprocess": "rounded channel-mean RGB difference; uint8 Gaussian blur; uint8 bilinear restore to original size",
+    "image_score": "mean of highest ceil(1% * working_pixels) smoothed scores / 255",
+    "pixel_auroc": "exact 256-bin histogram of actual uint8 output, all normal and anomalous test images",
+    "test_time_refinements": "none beyond the declared fixed smoothing and resize",
+    "reference_rotation": false,
+    "foreground_mask": false,
+    "timing": "CPU wall time including query decode, preprocessing, matching, smoothing and map resize; excludes output I/O and metrics"
+  },
+  "cutoffs": {
+    "candle": {
+      "rgb_template": 0.6812944212293296,
+      "official_448": 0.1765601322054863,
+      "two_layer_a": 0.18215363608165222
+    },
+    "capsules": {
+      "rgb_template": 0.49371246605583446,
+      "official_448": 0.15310462693373364,
+      "two_layer_a": 0.1731711859504382
+    },
+    "cashew": {
+      "rgb_template": 0.5613655626338674,
+      "official_448": 0.18188685178756714,
+      "two_layer_a": 0.18510469838976862
+    },
+    "chewinggum": {
+      "rgb_template": 0.8218711343597842,
+      "official_448": 0.16566763110458851,
+      "two_layer_a": 0.16282024482885996
+    },
+    "fryum": {
+      "rgb_template": 0.6461744192861469,
+      "official_448": 0.12747609694798787,
+      "two_layer_a": 0.1328269398212433
+    },
+    "pipe_fryum": {
+      "rgb_template": 0.5514678962816305,
+      "official_448": 0.2060831273143942,
+      "two_layer_a": 0.19508265107870104
+    }
+  },
+  "images": {
+    "candle": [
+      "test/good/0011.JPG",
+      "test/good/0013.JPG",
+      "test/good/0016.JPG",
+      "test/good/0024.JPG",
+      "test/good/0026.JPG",
+      "test/good/0027.JPG",
+      "test/good/0046.JPG",
+      "test/good/0100.JPG",
+      "test/good/0107.JPG",
+      "test/good/0159.JPG",
+      "test/bad/000.JPG",
+      "test/bad/001.JPG",
+      "test/bad/002.JPG",
+      "test/bad/003.JPG",
+      "test/bad/004.JPG",
+      "test/bad/005.JPG",
+      "test/bad/006.JPG",
+      "test/bad/007.JPG",
+      "test/bad/008.JPG",
+      "test/bad/009.JPG"
+    ],
+    "capsules": [
+      "test/good/011.JPG",
+      "test/good/013.JPG",
+      "test/good/016.JPG",
+      "test/good/024.JPG",
+      "test/good/026.JPG",
+      "test/good/027.JPG",
+      "test/good/046.JPG",
+      "test/good/062.JPG",
+      "test/good/100.JPG",
+      "test/good/107.JPG",
+      "test/bad/000.JPG",
+      "test/bad/001.JPG",
+      "test/bad/002.JPG",
+      "test/bad/003.JPG",
+      "test/bad/004.JPG",
+      "test/bad/005.JPG",
+      "test/bad/006.JPG",
+      "test/bad/007.JPG",
+      "test/bad/008.JPG",
+      "test/bad/009.JPG"
+    ],
+    "cashew": [
+      "test/good/006.JPG",
+      "test/good/012.JPG",
+      "test/good/013.JPG",
+      "test/good/023.JPG",
+      "test/good/050.JPG",
+      "test/good/084.JPG",
+      "test/good/087.JPG",
+      "test/good/089.JPG",
+      "test/good/093.JPG",
+      "test/good/098.JPG",
+      "test/bad/000.JPG",
+      "test/bad/001.JPG",
+      "test/bad/002.JPG",
+      "test/bad/003.JPG",
+      "test/bad/004.JPG",
+      "test/bad/005.JPG",
+      "test/bad/006.JPG",
+      "test/bad/007.JPG",
+      "test/bad/008.JPG",
+      "test/bad/009.JPG"
+    ],
+    "chewinggum": [
+      "test/good/006.JPG",
+      "test/good/012.JPG",
+      "test/good/013.JPG",
+      "test/good/050.JPG",
+      "test/good/084.JPG",
+      "test/good/087.JPG",
+      "test/good/089.JPG",
+      "test/good/093.JPG",
+      "test/good/098.JPG",
+      "test/good/104.JPG",
+      "test/bad/000.JPG",
+      "test/bad/001.JPG",
+      "test/bad/002.JPG",
+      "test/bad/003.JPG",
+      "test/bad/004.JPG",
+      "test/bad/005.JPG",
+      "test/bad/006.JPG",
+      "test/bad/007.JPG",
+      "test/bad/008.JPG",
+      "test/bad/009.JPG"
+    ],
+    "fryum": [
+      "test/good/006.JPG",
+      "test/good/012.JPG",
+      "test/good/013.JPG",
+      "test/good/023.JPG",
+      "test/good/050.JPG",
+      "test/good/084.JPG",
+      "test/good/087.JPG",
+      "test/good/089.JPG",
+      "test/good/093.JPG",
+      "test/good/098.JPG",
+      "test/bad/000.JPG",
+      "test/bad/001.JPG",
+      "test/bad/002.JPG",
+      "test/bad/003.JPG",
+      "test/bad/004.JPG",
+      "test/bad/005.JPG",
+      "test/bad/006.JPG",
+      "test/bad/007.JPG",
+      "test/bad/008.JPG",
+      "test/bad/009.JPG"
+    ],
+    "pipe_fryum": [
+      "test/good/006.JPG",
+      "test/good/012.JPG",
+      "test/good/013.JPG",
+      "test/good/023.JPG",
+      "test/good/050.JPG",
+      "test/good/084.JPG",
+      "test/good/087.JPG",
+      "test/good/089.JPG",
+      "test/good/093.JPG",
+      "test/good/098.JPG",
+      "test/bad/000.JPG",
+      "test/bad/001.JPG",
+      "test/bad/002.JPG",
+      "test/bad/003.JPG",
+      "test/bad/004.JPG",
+      "test/bad/005.JPG",
+      "test/bad/006.JPG",
+      "test/bad/007.JPG",
+      "test/bad/008.JPG",
+      "test/bad/009.JPG"
+    ]
+  },
+  "smoke": {
+    "test/bad/034.JPG": {
+      "score": 0.9259573842747378,
+      "cutoff": 1.0,
+      "decision": "OK"
+    },
+    "test/good/427.JPG": {
+      "score": 0.942292593381493,
+      "cutoff": 1.0,
+      "decision": "OK"
+    }
+  }
+}

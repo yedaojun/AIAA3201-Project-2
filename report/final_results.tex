@@ -1,0 +1,143 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Image-level detection and pixel localization}
+Table~\ref{tab:allshots} summarizes six-category macro AUROC across all four shot counts. Frozen AnomalyDINO outperforms the coordinate-wise RGB template by 35.62--41.94 image-AUROC points and 20.70--21.05 pixel-AUROC points, consistent with greater robustness to benign pose and appearance shifts. Adding multi-scale retrieval and local tiles consistently lifts image AUROC over official AnomalyDINO by 0.80--1.52~points across 1--8~shots, with the largest gain (+1.52~points) in the 1-shot regime (Figure~\ref{fig:shot}). For pixel localization at four shots, the full Part~3 system raises pixel AUROC from $98.09\pm0.03\%$ to $98.80\pm0.05\%$ and lifts exact pixel AP by 12.64~points from $47.93\pm0.48\%$ to $60.57\pm1.01\%$ (Table~\ref{tab:final_ablation}).
+
+\begin{table*}[t]
+\centering
+\caption{Four-shot per-category AUROC (\%, mean $\pm$ sample SD over three matched reference groups). Best scores per category are in \textbf{bold}. Macro mean weights all six VisA categories equally.}
+\label{tab:category}
+\scriptsize\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{l cccc cccc}
+\toprule
+ & \multicolumn{4}{c}{Image AUROC (\%)} & \multicolumn{4}{c}{Pixel AUROC (\%)}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Category & RGB & Official & Two-layer A & Final & RGB & Official & Two-layer A & Final\\
+\midrule
+\input{tables/review_category_rows}
+\end{tabular}}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=.88\textwidth]{figures/final_shot_curves.pdf}
+  \caption{Six-category macro AUROC versus reference shot count ($K \in \{1,2,4,8\}$). Error bars denote sample SD across three matched reference groups. Zoomed insets resolve the separation among Official DINO, Two-layer A, and Final Part~3.}
+  \label{fig:shot}
+\end{figure*}
+
+Table~\ref{tab:category} breaks down four-shot performance by category. Final achieves the best image AUROC and best pixel AUROC on five of six categories, with the largest pixel-AUROC gains on \texttt{capsules} (+1.64), \texttt{fryum} (+1.26), and \texttt{candle} (+1.03). Two category-specific regressions occur: \texttt{pipe\_fryum} image AUROC declines from 96.38\% to 95.81\%, and \texttt{chewinggum} pixel AUROC dips from 99.55\% to 99.20\% while its pixel AP increases from 71.95\% to 78.05\% across the same three reference groups. The cause of these category-specific regressions remains unclear.
+
+\subsection{Controlled and incremental ablations}
+Concatenating blocks 8 and 11 at 448~pixels (Two-layer~A) yields only small image-AUROC gains across 1--8~shots (+0.13 to +0.30~points; Table~\ref{tab:allshots}), while four-shot pixel AUROC changes by just +0.03~points and drops slightly on \texttt{capsules} and \texttt{cashew}. At the 95th-percentile threshold, A corrects 62 decisions relative to official DINO but introduces 78 new errors (381 vs.\ 365 total; pooled F1 drops from 89.70\% to 89.37\%). Despite the higher AUROC, the two-layer variant produces more errors at the calibrated threshold.
+
+Adding the 672-pixel view and local tiles raises four-shot image AUROC from 96.15\% to 97.06\% (+0.59 from 672-pixel global retrieval and +0.32 from local tiles). With the resulting image scorer held fixed, replacing bilinear restoration with dual AnyUp raises pixel AP from 51.89\% to 60.57\% (+8.68~points) and pixel AUROC from 98.46\% to 98.80\%, leaving image AUROC and binary decisions unchanged. At the normal-calibrated threshold, Final yields 39 fewer misses (172 vs.\ 211) and 43 more false alarms (197 vs.\ 154) than official DINO~448, increasing total errors slightly from 365 to 369 (Table~\ref{tab:final_ablation}).
+
+\begin{table*}[t]
+\centering
+\caption{Four-shot incremental ablation atop Official DINO~448 across three matched reference groups (960 unique test images; 2,880 pooled decisions). AUROC and AP are six-category macro means (\%); F1, FP, FN, and Errors are pooled at each method's normal-only threshold. The bottom row lists the separate two-layer feature-depth alternative for reference.}
+\label{tab:final_ablation}
+\footnotesize\setlength{\tabcolsep}{5.2pt}
+\begin{tabular}{lccccrrr}
+\toprule
+Method & Img.\ AUROC & Pix.\ AUROC & Pix.\ AP & Pooled F1 & FP & FN & Errors\\
+\midrule
+Official DINO 448 (Part 2) & 96.15 & 98.09 & 47.93 & 89.70 & \textbf{154} & 211 & 365\\
+$+$ Global 672 & 96.74 & 98.46 & 51.89 & \textbf{89.98} & 188 & 174 & \textbf{362}\\
+$+$ Local tiles (image score) & \textbf{97.06} & 98.46 & 51.89 & 89.82 & 197 & \textbf{172} & 369\\
+\rowcolor{rowtint}
+$+$ Dual AnyUp (Final, Ours) & \textbf{97.06} & \textbf{98.80} & \textbf{60.57} & 89.82 & 197 & \textbf{172} & 369\\
+\midrule
+\textit{Alt.: Two-layer A (448, 768-D)} & 96.45 & 98.12 & 48.59 & 89.37 & 182 & 199 & 381\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+{\clubpenalty=10000
+In an earlier four-shot/group-0 trial, blending the local score map with a global map that used AnyUp at 448 and bilinear restoration at 672 lowered macro pixel AP from 57.20\% to 56.11\%. This one-group result motivated keeping the local map out of the final localization fusion. The trial did not test a local blend with the final dual-AnyUp maps.\par}
+
+\subsection{Transfer to six held-out VisA categories}
+Table~\ref{tab:heldout} reports four-shot transfer to the six held-out VisA categories. Final improves mean image AUROC, pixel AP, and AUPRO@0.30 on all six categories, with macro gains of +2.44, +12.53, and +3.61~points, respectively. On dense circuit-board categories (\texttt{pcb1}--\texttt{pcb4}), pixel AP increases by up to +21.11~points (\texttt{pcb4}). On \texttt{pcb3}, pixel AUROC declines by 0.43~points while pixel AP rises by +11.13 and AUPRO@0.30 rises by +5.12~points.
+
+\begin{table*}[t]
+\centering
+\caption{Evaluation on the six held-out VisA categories at four shots across three disjoint reference groups (1,202 unique test images; 3,606 pooled decisions) with fixed weights/hyperparameters and normal-only per-class calibration. Each cell reports Official 448 $\rightarrow$ Final. AUROC, AP, and AUPRO are macro-averaged across categories; FP, FN, Errors, and Pooled F1 aggregate decisions within each category and across all 3,606 decisions in the bottom row.}
+\label{tab:heldout}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrrr}
+\toprule
+Category & Image AUROC & Pixel AUROC & Pixel AP & AUPRO@0.30 & FP / FN & Errors & Pooled F1 \\
+\midrule
+\input{tables/final_heldout_rows}
+\end{tabular}}
+\end{table*}
+
+Across the 3,606 held-out decisions per method, Final cuts missed defects from 763 to 610 ($-153$) while adding only 16 false alarms (225 to 241), lowering total errors by 137 and raising pooled F1 from 67.73\% to 73.66\% (+5.93~points), with the largest error reductions on \texttt{pcb3} ($-53$) and \texttt{pcb4} ($-65$).
+
+\begin{figure*}[b]
+\centering
+\includegraphics[width=.94\textwidth]{figures/review_template.pdf}
+\caption{RGB template subtraction vs.\ Official DINO~448 on normal \texttt{capsules/good/016.JPG} (4 shots, group~0). Overlays are shown in score-to-threshold units.}
+\label{fig:templatefp}
+\end{figure*}
+
+\subsection{Runtime, memory, and the cascade}
+\begin{table}[t]
+\centering
+\caption{Unified runtime and peak PyTorch GPU tensor memory on an RTX~4060 Laptop GPU (4 shots, group~0, \BenchmarkN\ identical warmed batch-1 development queries). RGB runs on CPU (0.0~MiB GPU).}
+\label{tab:efficiency}
+\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrr}
+\toprule
+Method & ms/image & FPS & MiB \\
+\midrule
+\input{tables/final_efficiency_rows}
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Live two-stage cascade at four shots (3-group accuracy; separate 60-image group-0 timing per cohort). Trigger rates (45.6\% dev, 67.7\% held-out) reflect full 3-group evaluation for $s_{448}/\tau_{448}\in[0.75,1.25]$.}
+\label{tab:cascade}
+\scriptsize\setlength{\tabcolsep}{2.8pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrr}
+\toprule
+Operating point & ms/img & Img.\ AUROC & Pix.\ AP & Recall \\
+\midrule
+\multicolumn{5}{l}{\textit{Development six VisA categories (60 timed queries)}} \\
+Official 448 & 180.6 & 96.15 & 47.93 & 88.28 \\
+Cascade $[0.75,1.25]$ & 811.9 & 96.96 & 49.01 & \textbf{90.44} \\
+Full Final & 1307.2 & \textbf{97.06} & \textbf{60.57} & \textbf{90.44} \\
+\midrule
+\multicolumn{5}{l}{\textit{Held-out six VisA categories (60 timed queries)}} \\
+Official 448 & 203.3 & 88.15 & 33.61 & 57.61 \\
+Cascade $[0.75,1.25]$ & 1185.5 & 90.21 & 36.89 & \textbf{66.11} \\
+Full Final & 1524.1 & \textbf{90.59} & \textbf{46.14} & \textbf{66.11} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+In the unified 120-image development benchmark (Table~\ref{tab:efficiency}), the optimized full pipeline runs at \FinalMS~ms/image and peaks at \FinalMiB~MiB, incurring \TimeRatio$\times$ the latency of official DINO~448. In a separate matched 120-image check against an unshared implementation, sharing frozen DINOv2 weights, reusing 448 query features, and storing a single transposed GPU index lowered peak GPU allocation by 372~MiB with zero measured numerical difference.
+
+To examine latency--localization trade-offs, we run a live two-stage cascade on separate 60-image timing subsets per cohort (Table~\ref{tab:cascade}): DINO~448 executes first and triggers the full pipeline (reusing 448 features) only when $s_{448}/\tau_{448} \in [0.75, 1.25]$. At this operating point, the cascade matches the recall and total error count of the full detector on both cohorts while reducing mean latency by 37.9\% (development) and 22.2\% (held-out). Queries outside $[0.75, 1.25]$---including confidently flagged defects ($s_{448}/\tau_{448} > 1.25$)---bypass AnyUp and retain the coarse 448 map. Under this policy, pixel AP falls from 60.57\% to 49.01\% on the development split and from 46.14\% to 36.89\% on the held-out split. Because no intermediate band preserved both latency and pixel-AP targets, the full pipeline remains our primary localization operating point.
+
+\subsection{Qualitative results}
+Figure~\ref{fig:templatefp} demonstrates why coordinate-wise RGB differencing (Part~1) fails relative to patch retrieval (Part~2): even against the closest normal template (\texttt{028.JPG}), minor capsule displacements and lighting shifts on normal \texttt{capsules/good/016.JPG} create high boundary residuals that trigger a false alarm (0.520 vs.\ cutoff 0.494). Because DINO~448 matches local patch appearance irrespective of pixel position, it accepts the same normal part (0.118 vs.\ 0.153).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.84\textwidth]{figures/submission_cases.pdf}
+\caption{Five matched difficult cases (4 shots, group~0). Red boxes show display crops centered on ground-truth defects (or peak response for normal images); white pixels denote defect masks. Overlays share a fixed 0--1.25 scale in normal-cutoff units (bottom colorbar), with raw image scores and cutoffs below each crop.}
+\label{fig:finalcases}
+\end{figure*}
+
+Figure~\ref{fig:finalcases} audits two improvements and three remaining errors at four shots (group~0). In~(a), multi-context scoring recovers a \texttt{candle} defect missed by DINO~448 (1.0999 vs.\ cutoff 1.0208). In~(b), multi-context scoring changes the decision on normal \texttt{capsules/427.JPG} from NG to OK (0.9423 vs.\ 1.0000), while the AnyUp-restored map separately displays a weaker spatial response around the background glare. Panels~(c--e) illustrate remaining errors: in~(c), a tiny pinhole flaw shows a visible local hotspot yet stays below both image cutoffs; in~(d), both detectors flag normal \texttt{chewinggum/342.JPG} at a bright surface highlight; and in~(e), official DINO~448 flags a \texttt{capsules} defect (0.1599 vs.\ cutoff 0.1531) whereas Final falls just below its own cutoff (0.9913 vs.\ 1.0000). These cases highlight how a visible localized hotspot in the pixel map can still fall just below the image-level cutoff.
+
+\section{Limitations and optional extensions}
+Evaluating on the six remaining VisA categories measures cross-category transfer within the same benchmark; validation on independently acquired factory imagery is still needed to assess camera and lighting domain shifts. Because the three reference groups share the same test queries, reported standard deviations reflect reference-selection sensitivity rather than independent test confidence intervals. In addition, estimating the 95th percentile from 20 normal calibration images makes the cutoff sensitive to the upper tail of calibration scores; at the calibrated operating point on the development split, Final produces 197 false alarms compared with 154 for official DINO~448. Larger or conformal calibration pools are a direct next step.
+
+We also evaluated the two optional course extensions under their separate supervision budgets. A compact convolutional autoencoder trained on 2,813 normal images (312 validation) achieves $82.74\pm1.84\%$ image AUROC and $69.59\pm4.49\%$ pixel AUROC across three initialization seeds. Zero-shot AnomalyCLIP---using pretrained CLIP and prompts trained with external MVTec~AD anomaly supervision~\cite{bergmann2019mvtec,radford2021clip,zhou2024anomalyclip}---reaches 89.54\% image AUROC and 95.81\% pixel AUROC on the six VisA development categories without target references.
+
+\section{Conclusion and future work}
+Multi-scale global and local-tile retrieval improves image AUROC across 1--8~shots on the VisA development categories, raises four-shot held-out image AUROC from 88.15\% to 90.59\%, and cuts held-out errors from 988 to 851. With dual AnyUp upsampling, four-shot pixel AP rises from 47.93\% to 60.57\% on development (+8.68 from AnyUp over bilinear restoration) and from 33.61\% to 46.14\% on held-out categories. These gains take 5.54$\times$ the runtime of official AnomalyDINO with more development false alarms, while cascading lowers latency at the cost of pixel AP, leaving efficient fine-defect localization and steadier threshold calibration for future work.
+

@@ -1,0 +1,20 @@
+{
+  "category": "capsules",
+  "shots": 4,
+  "seed": 0,
+  "image": "034.JPG",
+  "reference_filenames": [
+    "023.JPG",
+    "025.JPG",
+    "028.JPG",
+    "029.JPG"
+  ],
+  "score_448": 0.14512364864349364,
+  "score_672": 0.1422752369852627,
+  "score_local": 0.11290698070995143,
+  "global_score": 0.9985883608294309,
+  "image_score": 0.9259573842747378,
+  "image_threshold": 1.0,
+  "final_decision": "OK",
+  "elapsed_ms": 2117.2236000420526
+}

@@ -1,0 +1,42 @@
+{
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "shots": 4,
+  "seed": 0,
+  "query_count": 120,
+  "boundary": "Batch 1, warmed and uncached, from decode to native map and decision. Bank/model setup and disk writes excluded. One method resident per timing block.",
+  "rgb_fresh_cpu_process": true,
+  "modes": {
+    "rgb_template": {
+      "mean_ms": 40.829225829414405,
+      "fps": 24.492259642101143,
+      "peak_mib": 0.0
+    },
+    "official_448": {
+      "mean_ms": 263.0818658343439,
+      "fps": 3.801098174625518,
+      "peak_mib": 121.4130859375
+    },
+    "two_layer_a": {
+      "mean_ms": 362.46039166580886,
+      "fps": 2.7589221415453506,
+      "peak_mib": 123.66455078125
+    },
+    "full_final": {
+      "mean_ms": 1458.121785003944,
+      "fps": 0.6858137710337379,
+      "peak_mib": 2387.359375
+    }
+  },
+  "detector_and_config_sha256": {
+    "experiments/part3_review_2026_12_08/final_detector.py": "a0f88c61fc168a1dcd69b8869e320052cb8c76ddf785c379faf556fa7546136b",
+    "experiments/part3_review_2026_12_08/branches.py": "cc2a35f637beabba9fc4720206e0bcb6c8217bcf1dace128178a5c928fb4f5b5",
+    "configs/final_detector.json": "9cd52ef262332fea90498b78740b52a24deba6c21a3bad8d9bb5febf0b370bf8"
+  },
+  "release_sources_sha256": {
+    "experiments/part3_review_2026_12_08/final_detector.py": "d93c6adbb5d57bf6dc63d3033b66250091ad1cdcd438ea8ee032cb143a3625af",
+    "experiments/part3_review_2026_12_08/inference.py": "53ccdb745b022c32ca99cca3ebd67d54c3140f6f0e9cae3f337c971ed2edd56d",
+    "experiments/part3_review_2026_12_08/branches.py": "cc2a35f637beabba9fc4720206e0bcb6c8217bcf1dace128178a5c928fb4f5b5",
+    "configs/final_detector.json": "9cd52ef262332fea90498b78740b52a24deba6c21a3bad8d9bb5febf0b370bf8"
+  },
+  "equivalence_check": "The released detector produced the same image scores and decisions for both smoke cases after the shared inference functions were relocated."
+}
